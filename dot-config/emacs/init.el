@@ -23,21 +23,15 @@
 ;; -------------------------
 (setq auto-save-file-name-transforms
       `((".*" ,(expand-file-name "autosave/" user-emacs-directory) t)))
-
-;; Ensure autosave directory exists
 (make-directory (expand-file-name "autosave/" user-emacs-directory) t)
 
 ;; -------------------------
 ;; Backups (*~)  directory
 ;; -------------------------
 ;; Create the backup directory if it doesn't exist
-(let ((backup-dir "~/.config/emacs/backups/"))
-  (unless (file-directory-p backup-dir)
-    (make-directory backup-dir t))
-
-  ;; Set the backup directory alist
-  ;; The 'nil' tells Emacs to catch ALL files
-  (setq backup-directory-alist '(nil . "~/.config/emacs/backups/")))
+(setq backup-directory-alist
+      `((".*" . ,(expand-file-name "backup/" user-emacs-directory))))
+(make-directory (expand-file-name "backup/" user-emacs-directory) t)
 
 ;; -------------------------
 ;; Disable tool bar
