@@ -1,1 +1,2 @@
 export EDITOR=vim
+alias em="emacs -nw"
