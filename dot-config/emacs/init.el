@@ -98,16 +98,19 @@
 (unless (display-graphic-p)
   (xterm-mouse-mode 1))
   (setq interprogram-cut-function
-        (lambda (text &optional _push)
-          (let ((process-connection-type nil))
-            (let ((proc (start-process "wl-copy" nil "wl-copy" "-f" "-n")))
-              (process-send-string proc text)
-              (process-send-eof proc)))))
-  (setq interprogram-paste-function
-        (lambda ()
-          (let ((text (shell-command-to-string "wl-paste -n")))
-            (unless (string-empty-p text) text))))
+	(lambda (text &optional _push)
+	  (let ((proc (make-process
+		       :name "wl-copy"
+		       :command '("wl-copy" "-n")
+		       :connection-type 'pipe
+		       :noquery t)))
+	    (process-send-string proc text)
+	    (process-send-eof proc))))
 
+  (setq interprogram-paste-function
+	(lambda ()
+	  (let ((text (shell-command-to-string "wl-paste -n 2>/dev/null")))
+	    (unless (string-empty-p text) text))))
 
 ;; Right-click context menu on GUI frames
 (when (fboundp 'context-menu-mode)
