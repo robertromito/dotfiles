@@ -1,9 +1,11 @@
 ;; init.el for Emacs 30.2  -*- lexical-binding: t; -*-
 
-;; Open only *scratch* buffer, no startup screen
+;; Open only *scratch* buffer, no startup screen.
+;; Only set `initial-buffer-choice' when Emacs is started without a
+;; file argument; otherwise the *scratch* buffer would be displayed
+;; in a second window next to the file.
 (setq inhibit-startup-screen t)
-(setq inhibit-startup-message t)
-(setq initial-buffer-choice t)
+(setq initial-buffer-choice 'nil)
 
 ;; Other global settings
 (global-visual-line-mode 1)
