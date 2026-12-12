@@ -62,8 +62,20 @@
 ;; Set default font to FiraCode Nerd Font
 (set-face-attribute 'default nil :family "FiraCode Nerd Font" :height 120)
 
-;; Enable window movement with Alt + arrow keys
-(windmove-default-keybindings 'meta)
+;; Seamless window/pane movement with Alt + arrow keys across Emacs and tmux
+(defun my/tmux-navigate (dir tmux-flag)
+  "Move to Emacs window in DIR, or switch tmux pane using TMUX-FLAG at the edge."
+  (condition-case nil
+      (funcall (intern (format "windmove-%s" dir)))
+    (error
+     (when (getenv "TMUX")
+       (call-process "tmux" nil nil nil "select-pane" tmux-flag)))))
+
+(global-set-key (kbd "M-<left>")  (lambda () (interactive) (my/tmux-navigate "left" "-L")))
+(global-set-key (kbd "M-<right>") (lambda () (interactive) (my/tmux-navigate "right" "-R")))
+(global-set-key (kbd "M-<up>")    (lambda () (interactive) (my/tmux-navigate "up" "-U")))
+(global-set-key (kbd "M-<down>")  (lambda () (interactive) (my/tmux-navigate "down" "-D")))
+
 
 ;; Enable mouse window resizing (vertical and horizontal)
 (when (fboundp 'window-divider-mode)
